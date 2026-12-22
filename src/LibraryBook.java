@@ -22,6 +22,54 @@ public class LibraryBook {
         }
     }
 
+    public int getBookId() {
+        return bookId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
     public int getAvailableCopies() {
         return availableCopies;
     }
+
+    public int getTotalCopies() {
+        return totalCopies;
+    }
+
+    public void setTitle(String value) {
+        if (value != null && !value.trim().isEmpty()) {
+            this.title = value;
+        }
+    }
+
+    public void setTotalCopies(int value) {
+        if (value > 0 && value >= totalCopies - availableCopies) {
+            int borrowed = totalCopies - availableCopies;
+            totalCopies = value;
+            availableCopies = value - borrowed;
+        }
+    }
+
+    // Шаг 6: приватный вспомогательный метод
+    private boolean isValidQuantity(int amount) {
+        return amount > 0;
+    }
+
+    public boolean returnBooks(int amount) {
+        if (!isValidQuantity(amount) || amount > totalCopies - availableCopies) {
+            return false;
+        }
+        availableCopies += amount;
+        return true;
+    }
+
+    public boolean borrowBooks(int amount) {
+        if (!isValidQuantity(amount) || amount > availableCopies) {
+            return false;
+        }
+        availableCopies -= amount;
+        return true;
+    }
+}
