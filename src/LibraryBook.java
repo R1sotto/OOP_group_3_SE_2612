@@ -12,3 +12,13 @@ public LibraryBook(){
     availableCopies = 0;
     totalCopies = 5;
 }
+
+public LibraryBook(String title, int availableCopies, int totalCopies){
+    this();
+    setTitle(title);
+    setTotalCopies(totalCopies);
+    this.totalCopies = 0;
+    if (availableCopies >= 0 && availableCopies <= this.totalCopies){
+        this.availableCopies = availableCopies;
+    }
+}
