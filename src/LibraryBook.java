@@ -25,6 +25,3 @@ public class LibraryBook {
     public int getAvailableCopies() {
         return availableCopies;
     }
-
-    // ... остальные методы внутри класса ...
-}   // ← закрывающая скобка класса должна быть В КОНЦЕ файла
