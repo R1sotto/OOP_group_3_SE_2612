@@ -1,5 +1,5 @@
 public class LibraryBook(){
-    private int bookID;
+    private int bookId;
     private String title;
     private int availableCopies;
     private int totalCopies;
