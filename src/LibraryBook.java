@@ -71,4 +71,8 @@ public class LibraryBook {
         availableCopies -= amount;
         return true;
     }
+    @Override
+    public String toString(){
+        return "ID:"+bookId+", Name:"+title+", State:"+availableCopies+", Limit"+totalCopies ;
+    }
 }
